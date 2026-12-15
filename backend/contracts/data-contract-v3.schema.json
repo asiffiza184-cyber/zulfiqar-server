@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zulfiqar.invalid/contracts/data-contract-v3.schema.json",
+  "title": "ZULFIQAR E SPORTS Sync Data Contract v3",
+  "description": "Version 3 carries scoringVersion on record and match-stat snapshots, and eliminationNumber for current scoring. Legacy metrics are accepted only for historical scoring version 1.",
+  "contractVersion": 3,
+  "apiPathPrefix": "/v1",
+  "operation": "UPSERT_ONLY",
+  "maxBatchSize": 200,
+  "supportedEntities": [
+    "match_stat",
+    "player",
+    "record",
+    "scoring_rule",
+    "slot_history"
+  ],
+  "$defs": {
+    "playerPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "displayName": {
+          "maxLength": 60,
+          "minLength": 2,
+          "title": "Displayname",
+          "type": "string"
+        },
+        "freeFireUid": {
+          "pattern": "^[0-9]{5,20}$",
+          "title": "Freefireuid",
+          "type": "string"
+        },
+        "mobileNumber": {
+          "pattern": "^\\+?[0-9]{7,15}$",
+          "title": "Mobilenumber",
+          "type": "string"
+        },
+        "archived": {
+          "title": "Archived",
+          "type": "boolean"
+        },
+        "archivedAt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Archivedat"
+        },
+        "createdAt": {
+          "exclusiveMinimum": 0,
+          "title": "Createdat",
+          "type": "integer"
+        },
+        "updatedAt": {
+          "exclusiveMinimum": 0,
+          "title": "Updatedat",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "displayName",
+        "freeFireUid",
+        "mobileNumber",
+        "archived",
+        "archivedAt",
+        "createdAt",
+        "updatedAt"
+      ],
+      "title": "PlayerPayload",
+      "type": "object"
+    },
+    "recordPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "recordName": {
+          "maxLength": 48,
+          "minLength": 2,
+          "title": "Recordname",
+          "type": "string"
+        },
+        "displayId": {
+          "maxLength": 64,
+          "minLength": 3,
+          "title": "Displayid",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ACTIVE",
+            "FINALIZED",
+            "ARCHIVED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "createdAt": {
+          "exclusiveMinimum": 0,
+          "title": "Createdat",
+          "type": "integer"
+        },
+        "updatedAt": {
+          "exclusiveMinimum": 0,
+          "title": "Updatedat",
+          "type": "integer"
+        },
+        "killsWeight": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Killsweight",
+          "type": "integer"
+        },
+        "damageWeight": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Damageweight",
+          "type": "integer"
+        },
+        "survivalWeight": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Survivalweight",
+          "type": "integer"
+        },
+        "scoringVersion": {
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Scoringversion",
+          "type": "integer"
+        },
+        "finalizedAt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Finalizedat"
+        },
+        "archivedAt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Archivedat"
+        },
+        "statusBeforeArchive": {
+          "anyOf": [
+            {
+              "enum": [
+                "ACTIVE",
+                "FINALIZED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Statusbeforearchive"
+        },
+        "reopenedAt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reopenedat"
+        },
+        "reopenReason": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "minLength": 5,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reopenreason"
+        }
+      },
+      "required": [
+        "recordName",
+        "displayId",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "killsWeight",
+        "damageWeight",
+        "survivalWeight",
+        "scoringVersion",
+        "finalizedAt",
+        "archivedAt",
+        "statusBeforeArchive",
+        "reopenedAt",
+        "reopenReason"
+      ],
+      "title": "RecordPayload",
+      "type": "object"
+    },
+    "slot_historyPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "recordId": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Recordid",
+          "type": "string"
+        },
+        "slotNumber": {
+          "maximum": 48,
+          "minimum": 1,
+          "title": "Slotnumber",
+          "type": "integer"
+        },
+        "previousPlayerId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previousplayerid"
+        },
+        "newPlayerId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Newplayerid"
+        },
+        "changedAt": {
+          "exclusiveMinimum": 0,
+          "title": "Changedat",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "recordId",
+        "slotNumber",
+        "previousPlayerId",
+        "newPlayerId",
+        "changedAt"
+      ],
+      "title": "SlotHistoryPayload",
+      "type": "object"
+    },
+    "match_statPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "playerId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Playerid"
+        },
+        "recordId": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Recordid",
+          "type": "string"
+        },
+        "slotNumber": {
+          "maximum": 48,
+          "minimum": 1,
+          "title": "Slotnumber",
+          "type": "integer"
+        },
+        "scoringVersion": {
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Scoringversion",
+          "type": "integer"
+        },
+        "kills": {
+          "anyOf": [
+            {
+              "maximum": 999,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kills"
+        },
+        "damage": {
+          "anyOf": [
+            {
+              "maximum": 999999,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Damage"
+        },
+        "survivalSeconds": {
+          "anyOf": [
+            {
+              "maximum": 86400,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Survivalseconds"
+        },
+        "eliminationNumber": {
+          "anyOf": [
+            {
+              "maximum": 48,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eliminationnumber"
+        },
+        "booyah": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Booyah"
+        },
+        "assignedAt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assignedat"
+        },
+        "updatedAt": {
+          "exclusiveMinimum": 0,
+          "title": "Updatedat",
+          "type": "integer"
+        },
+        "statsUpdatedAt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Statsupdatedat"
+        },
+        "playerNameSnapshot": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "minLength": 2,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Playernamesnapshot"
+        },
+        "freeFireUidSnapshot": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9]{5,20}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Freefireuidsnapshot"
+        }
+      },
+      "required": [
+        "playerId",
+        "recordId",
+        "slotNumber",
+        "scoringVersion",
+        "kills",
+        "damage",
+        "booyah",
+        "assignedAt",
+        "updatedAt",
+        "statsUpdatedAt",
+        "playerNameSnapshot",
+        "freeFireUidSnapshot"
+      ],
+      "title": "MatchStatPayload",
+      "type": "object"
+    },
+    "scoring_rulePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "killsWeight": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Killsweight",
+          "type": "integer"
+        },
+        "damageWeight": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Damageweight",
+          "type": "integer"
+        },
+        "survivalWeight": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Survivalweight",
+          "type": "integer"
+        },
+        "updatedAt": {
+          "exclusiveMinimum": 0,
+          "title": "Updatedat",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "killsWeight",
+        "damageWeight",
+        "survivalWeight",
+        "updatedAt"
+      ],
+      "title": "ScoringRulePayload",
+      "type": "object"
+    }
+  }
+}

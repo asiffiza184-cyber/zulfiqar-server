@@ -1,0 +1,77 @@
+# Gradle / Android Studio
+.gradle/
+.idea/
+.kotlin/
+local.properties
+/build/
+**/build/
+*.iml
+*.apk
+*.aab
+
+# Local secrets and signing material
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+google-services.json
+
+# Local databases and private backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.zfqbackup
+*.zfqauto
+
+# Python / tooling caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Generated / OS files
+.DS_Store
+Thumbs.db
+backend/.env.*
+backend/data/
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+*.tmp
+# Server database backups and restore staging
+backups/
+pre-restore-safety/
+.zfq-backup-building-*/
+*.restore-*.tmp
+*.rollback-*.tmp
+
+# Additional private material (never include in source archives)
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.cer
+*.crt
+*.der
+credentials.json
+secrets.json
+*service-account*.json
+*service_account*.json
+firebase-adminsdk*.json
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+*.db-journal
+*.sqlite-journal
+*.backup
+*.bak
+*.dump

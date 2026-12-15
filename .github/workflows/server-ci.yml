@@ -1,0 +1,29 @@
+name: Personal Server CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    name: Validate FastAPI server
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install server dependencies
+        working-directory: backend
+        run: python -m pip install -r requirements.txt
+      - name: Compile and run server test suite
+        working-directory: backend
+        run: |
+          python -m compileall -q app tests
+          python -m pytest -q tests
